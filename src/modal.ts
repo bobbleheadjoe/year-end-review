@@ -197,7 +197,7 @@ export class ReviewModal extends Modal {
 		this.values.set(q.id, value);
 		this.saving = this.saving
 			.then(async () => {
-				await this.app.vault.process(this.file, (text) => writeAnswer(text, q, value));
+				await this.app.vault.process(this.file, (text) => writeAnswer(text, q, value, this.year));
 			})
 			.catch((e) => {
 				console.error("Year-End Review: couldn't save an answer", e);

@@ -21,6 +21,8 @@ export interface Question {
 	month?: number;
 	/** Extra reminders the window can show for this question. */
 	jogger?: "month" | "wins" | "gratitude";
+	/** How earlier versions of the note wrote this question, so their answers are still found and moved to the current form. */
+	aliases?: { kind: Kind; text: string }[];
 }
 
 export interface Section {
@@ -89,7 +91,7 @@ export function sections(year: number): Section[] {
 				list("lessons", "What lessons am I taking with me?"),
 				list("changed-mind", "What did I change my mind about?"),
 				list("tell-myself", `What would I tell myself on January 1, ${year}?`),
-				inline("chapter-title", "This year's chapter title", { ask: "If this year were a chapter in a book, what would I call it?", help: "One line is plenty." }),
+				list("chapter-title", "If this year were a chapter in a book, what would I call it?", { help: "One line is plenty.", aliases: [{ kind: "inline", text: "This year's chapter title" }] }),
 			],
 		},
 		{
