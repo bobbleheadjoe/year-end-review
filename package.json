@@ -1,0 +1,21 @@
+{
+	"name": "year-end-review",
+	"version": "0.1.0",
+	"description": "A guided year-end review for Obsidian: questions about your year one at a time, with reminders from your own notes and your answers saved to a review note.",
+	"main": "main.js",
+	"scripts": {
+		"dev": "node esbuild.config.mjs",
+		"build": "tsc -noEmit -skipLibCheck && node esbuild.config.mjs production"
+	},
+	"keywords": [],
+	"author": "Mike Schmitz",
+	"license": "MIT",
+	"devDependencies": {
+		"@types/node": "^20.10.0",
+		"builtin-modules": "3.3.0",
+		"esbuild": "0.20.2",
+		"obsidian": "latest",
+		"tslib": "2.6.2",
+		"typescript": "5.4.5"
+	}
+}
