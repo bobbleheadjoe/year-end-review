@@ -171,3 +171,42 @@
 	color: var(--text-faint);
 	font-size: var(--font-ui-small);
 }
+
+/* On a phone, the on-screen keyboard must never cover the answer box or the buttons.
+   Obsidian keeps the keyboard's height in --keyboard-height (0 when it is hidden). */
+.is-phone .modal-container.yer-container {
+	--modal-max-height: calc(100vh - var(--safe-area-inset-top, 0px) - var(--keyboard-height, 0px));
+	padding-bottom: var(--keyboard-height, 0px);
+	box-sizing: border-box;
+}
+
+.is-phone .yer-modal {
+	max-height: calc(100vh - var(--safe-area-inset-top, 0px) - var(--keyboard-height, 0px));
+	display: flex;
+	flex-direction: column;
+}
+
+/* The window's content scrolls, and Back / Next stay pinned at its bottom edge, just above the keyboard. */
+.is-phone .yer-modal .modal-content {
+	flex: 1 1 auto;
+	min-height: 0;
+	overflow-y: auto;
+	-webkit-overflow-scrolling: touch;
+	padding-bottom: 0;
+}
+
+.is-phone .yer-foot {
+	position: sticky;
+	bottom: 0;
+	z-index: 1;
+	margin-top: 0;
+	padding: 10px 0 max(12px, var(--safe-area-inset-bottom, 0px));
+	background: var(--modal-background, var(--background-primary));
+}
+
+/* Leave room for Obsidian's close button, which sits over the top right corner on a phone. */
+.is-phone .yer-head {
+	padding-inline-end: 52px;
+	min-height: 44px;
+	align-items: center;
+}

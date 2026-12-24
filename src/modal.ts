@@ -31,6 +31,8 @@ export class ReviewModal extends Modal {
 
 	async onOpen() {
 		this.modalEl.addClass("yer-modal");
+		// The container gets a class too, so the phone layout can keep the whole window above the on-screen keyboard.
+		this.containerEl.addClass("yer-container");
 		this.contentEl.createDiv({ cls: "yer-loading", text: "Opening your review…" });
 		await this.load();
 		this.timeline = Timeline.build(this.app, this.year, this.file.path);
