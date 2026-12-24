@@ -31,8 +31,6 @@ export class ReviewModal extends Modal {
 
 	async onOpen() {
 		this.modalEl.addClass("yer-modal");
-		// The container gets a class too, so the phone layout can keep the whole window above the on-screen keyboard.
-		this.containerEl.addClass("yer-container");
 		this.contentEl.createDiv({ cls: "yer-loading", text: "Opening your review…" });
 		await this.load();
 		this.timeline = Timeline.build(this.app, this.year, this.file.path);
@@ -116,7 +114,9 @@ export class ReviewModal extends Modal {
 		this.screen = "question";
 		this.index = i;
 		const { question: q, section } = this.items[i];
-		const s = this.frame();
+		const frame = this.frame();
+		// Everything above the buttons scrolls on its own, so Back and Next are never pushed out of reach (a phone with its keyboard up).
+		const s = frame.createDiv("yer-scroll");
 
 		const head = s.createDiv("yer-head");
 		head.createSpan({ cls: "yer-step", text: section.title });
@@ -150,7 +150,7 @@ export class ReviewModal extends Modal {
 
 		void this.fillJogger(i, q, s.createDiv("yer-jogger"));
 
-		const foot = s.createDiv("yer-foot");
+		const foot = frame.createDiv("yer-foot");
 		const back = foot.createEl("button", { text: "Back" });
 		back.addEventListener("click", () => this.go(-1));
 		foot.createSpan({ cls: "yer-keys", text: Platform.isMobile ? "" : "Enter to go on · Shift+Enter for a new line" });

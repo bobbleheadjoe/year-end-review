@@ -172,41 +172,88 @@
 	font-size: var(--font-ui-small);
 }
 
-/* On a phone, the on-screen keyboard must never cover the answer box or the buttons.
-   Obsidian keeps the keyboard's height in --keyboard-height (0 when it is hidden). */
-.is-phone .modal-container.yer-container {
-	--modal-max-height: calc(100vh - var(--safe-area-inset-top, 0px) - var(--keyboard-height, 0px));
-	padding-bottom: var(--keyboard-height, 0px);
-	box-sizing: border-box;
-}
-
-.is-phone .yer-modal {
-	max-height: calc(100vh - var(--safe-area-inset-top, 0px) - var(--keyboard-height, 0px));
+/* The part of a question screen above the buttons. Laid out exactly like the screen itself. */
+.yer-scroll {
 	display: flex;
 	flex-direction: column;
+	gap: 12px;
 }
 
-/* The window's content scrolls, and Back / Next stay pinned at its bottom edge, just above the keyboard. */
+/* On a phone the review fills the screen, and its bottom edge is the top of the on-screen keyboard.
+   Obsidian keeps the keyboard's height in --keyboard-height (0 when the keyboard is hidden).
+   Top to bottom: the question and answer (this part scrolls if it has to), then Back / Next, always visible. */
+.is-phone .yer-modal {
+	position: fixed;
+	top: 0;
+	left: 0;
+	right: 0;
+	bottom: var(--keyboard-height, 0px);
+	width: auto;
+	height: auto;
+	max-width: none;
+	max-height: none;
+	min-height: 0;
+	margin: 0;
+	border: none;
+	border-radius: 0;
+	padding: var(--safe-area-inset-top, 0px) 0 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.is-phone .yer-modal .modal-header {
+	display: none;
+}
+
 .is-phone .yer-modal .modal-content {
-	flex: 1 1 auto;
+	flex: 1 1 0;
+	min-height: 0;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	margin: 0;
+	padding: 8px 16px 0;
+}
+
+.is-phone .yer-screen {
+	flex: 1 1 0;
+	min-height: 0;
+	gap: 0;
+}
+
+.is-phone .yer-scroll {
+	flex: 1 1 0;
 	min-height: 0;
 	overflow-y: auto;
-	-webkit-overflow-scrolling: touch;
-	padding-bottom: 0;
+	padding-bottom: 12px;
+}
+
+.is-phone .yer-center {
+	justify-content: center;
+	overflow-y: auto;
+	gap: 12px;
 }
 
 .is-phone .yer-foot {
-	position: sticky;
-	bottom: 0;
-	z-index: 1;
-	margin-top: 0;
+	flex: 0 0 auto;
 	padding: 10px 0 max(12px, var(--safe-area-inset-bottom, 0px));
-	background: var(--modal-background, var(--background-primary));
+	border-top: 1px solid var(--background-modifier-border);
 }
 
-/* Leave room for Obsidian's close button, which sits over the top right corner on a phone. */
+/* Obsidian's close button on a phone, kept below the status bar; the head leaves room for it. */
+.is-phone .yer-modal .modal-header-button {
+	top: calc(var(--safe-area-inset-top, 0px) + 6px);
+}
+
 .is-phone .yer-head {
 	padding-inline-end: 52px;
 	min-height: 44px;
 	align-items: center;
+}
+
+/* A shorter answer box on a phone leaves the question and the buttons on screen together. */
+.is-phone .yer-input {
+	resize: none;
+	max-height: 30vh;
 }
