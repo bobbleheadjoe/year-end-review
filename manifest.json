@@ -1,7 +1,7 @@
 {
 	"id": "year-end-review",
 	"name": "Year-End Review",
-	"version": "0.1.4",
+	"version": "0.1.5",
 	"minAppVersion": "1.5.7",
 	"description": "A guided year-end review. Answer questions about your year one at a time, with reminders from your own notes, and your answers are saved to a review note.",
 	"author": "Mike Schmitz",

@@ -217,3 +217,13 @@
 	min-height: 44px;
 	align-items: center;
 }
+
+/* On a phone Back and Next sit together in the middle, clear of the "hide keyboard" button that
+   Obsidian floats over the bottom right corner while the keyboard is up. */
+.is-phone .yer-foot {
+	justify-content: center;
+}
+
+.is-phone .yer-keys {
+	display: none;
+}
