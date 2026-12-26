@@ -8,7 +8,7 @@
  * the plugin (other sections, or answers in the wrong place) is rebuilt in the current layout by tidyNote, keeping
  * every answer.
  */
-import { Kind, OPTIONAL_HEADING, Question, Section, allQuestions, noteText, sections } from "./content";
+import { Kind, OPTIONAL_HEADING, Question, Section, noteText, sections } from "./content";
 
 export interface Answer {
 	found: boolean;

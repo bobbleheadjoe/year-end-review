@@ -1,6 +1,7 @@
-import { App, TFile, moment } from "obsidian";
+import { App, TFile } from "obsidian";
+import { Moment, moment } from "./moment";
 
-export type Moment = ReturnType<typeof moment>;
+export type { Moment };
 
 /**
  * Where a note's creation date came from, most to least trustworthy.

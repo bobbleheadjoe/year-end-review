@@ -30,7 +30,7 @@ export interface TaggedLine {
 export class Timeline {
 	/** Notes created each month (not daily notes), biggest first. */
 	readonly notes: TFile[][] = Array.from({ length: 12 }, () => []);
-	readonly daily: number[] = Array(12).fill(0);
+	readonly daily: number[] = Array<number>(12).fill(0);
 	private tagged: Record<TagKind, { file: TFile; month: number; lines: number[] }[]> = { win: [], gratitude: [] };
 
 	static async build(app: App, year: number, skipPath: string): Promise<Timeline> {
