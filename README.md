@@ -48,8 +48,8 @@ Everything stays in your vault. The plugin never sends anything anywhere.
 
 ### Manually
 
-1. Download `year-end-review-<version>.zip` from the latest release.
-2. Unzip it into your vault's `.obsidian/plugins/` folder, so you end up with `.obsidian/plugins/year-end-review/`.
+1. Download `main.js`, `manifest.json` and `styles.css` from the latest release.
+2. Put the three files in a new folder in your vault at `.obsidian/plugins/year-end-review/`.
 3. Turn on **Year-End Review** in Settings → Community plugins.
 
 ## About
